@@ -1,13 +1,26 @@
 [package]
 name = "eff_attrs"
-version.workspace = true
-edition.workspace = true
-license.workspace = true
-description = "Every editable setting of a VFX emitter as one table: id, label, group, type, version range, getter and setter"
-publish = false
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.95"
+repository = "https://github.com/Common-Leap/eff_attrs"
+readme = "README.md"
+description = "Every setting of an nn::vfx effect emitter as one table of ids, labels, groups, getters and setters"
 
 [dependencies]
-effect_library.workspace = true
-serde.workspace = true
-serde_json.workspace = true
+effect_library = "1.1.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+
+[profile.dev]
+opt-level = 1
+# Line tables are enough for a backtrace; full debug info made each test binary half a gigabyte.
+debug = "line-tables-only"
+
+[profile.test]
+debug = "line-tables-only"
